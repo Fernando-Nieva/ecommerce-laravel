@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\VendedorController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\CarritoController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,4 +23,18 @@ Route::post('/logout', [LoginController::class, 'logout']);
 Route::middleware('auth')->group(function () {
     Route::get('/vendedor/productos', [VendedorController::class, 'crearProducto']);
     Route::post('/vendedor/productos', [VendedorController::class, 'guardarProducto']);
+    
+    // Rutas del carrito
+    Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito');
+    Route::post('/carrito/agregar', [CarritoController::class, 'agregar'])->name('carrito.agregar');
+    Route::delete('/carrito/eliminar/{id}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
+    
+    // Rutas de checkout
+    Route::get('/checkout', [CarritoController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout/procesar', [CarritoController::class, 'procesarCheckout'])->name('checkout.procesar');
+    
+    // Rutas de administrador
+    Route::get('/admin', [AdminController::class, 'index']);
+    Route::post('/admin/usuario/{id}/rol', [AdminController::class, 'cambiarRol']);
+    Route::get('/admin/ventas', [AdminController::class, 'ventas']);
 });

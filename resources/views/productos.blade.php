@@ -8,18 +8,27 @@
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         th { background-color: #4CAF50; color: white; }
         tr:nth-child(even) { background-color: #f2f2f2; }
-        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px; }
-        .logout-btn { background: #f44336; border: none; cursor: pointer; }
+        .btn { display: inline-block; padding: 5px 10px; background: #4CAF50; color: white; text-decoration: none; border: none; cursor: pointer; }
+        .carrito-btn { margin-top: 20px; }
+        .cantidad-input { width: 60px; }
     </style>
 </head>
 <body>
     <h1>Lista de Productos</h1>
+    
+    @if(session('success'))
+        <p style="color: green">{{ session('success') }}</p>
+    @endif
+    
     <table>
         <tr>
             <th>ID</th>
             <th>Nombre</th>
             <th>Precio</th>
             <th>Stock</th>
+            @auth
+                <th>Acción</th>
+            @endauth
         </tr>
         @foreach($productos as $producto)
         <tr>
@@ -27,6 +36,16 @@
             <td>{{ $producto->NombreProducto }}</td>
             <td>${{ number_format($producto->Precio, 0, ',', '.') }}</td>
             <td>{{ $producto->Stock }}</td>
+            @auth
+                <td>
+                    <form method="POST" action="{{ route('carrito.agregar') }}">
+                        @csrf
+                        <input type="hidden" name="idProducto" value="{{ $producto->idProducto }}">
+                        <input type="number" name="cantidad" value="1" min="1" max="{{ $producto->Stock }}" class="cantidad-input">
+                        <button type="submit" class="btn">Agregar</button>
+                    </form>
+                </td>
+            @endauth
         </tr>
         @endforeach
     </table>
@@ -34,9 +53,10 @@
     <br>
     
     @auth
-        <form method="POST" action="/logout">
+        <a href="/carrito" class="btn carrito-btn">Ver Carrito</a>
+        <form method="POST" action="/logout" style="display: inline;">
             @csrf
-            <button type="submit" class="btn logout-btn">Cerrar Sesión</button>
+            <button type="submit" class="btn" style="background:#f44336">Cerrar Sesión</button>
         </form>
     @endauth
     

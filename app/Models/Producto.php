@@ -18,4 +18,9 @@ class Producto extends Model
         'Stock',
         'persona_rol_idPersonaRol'
     ];
+    
+    public function detallePedido()
+    {
+        return $this->hasMany(DetallePedido::class, 'idProducto', 'idProducto');
+    }
 }

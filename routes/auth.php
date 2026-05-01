@@ -57,3 +57,9 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 });
+
+Route::get('/carrito', [App\Http\Controllers\CarritoController::class, 'index'])->name('carrito');
+Route::post('/carrito/agregar', [App\Http\Controllers\CarritoController::class, 'agregar'])->name('carrito.agregar');
+Route::delete('/carrito/eliminar/{id}', [App\Http\Controllers\CarritoController::class, 'eliminar'])->name('carrito.eliminar');
+Route::get('/checkout', [App\Http\Controllers\CarritoController::class, 'checkout'])->name('checkout');
+Route::post('/checkout/procesar', [App\Http\Controllers\CarritoController::class, 'procesarCheckout'])->name('checkout.procesar');
