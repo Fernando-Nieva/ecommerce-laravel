@@ -1,25 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Panel de Administración</title>
-    <style>
-        body { font-family: Arial; margin: 20px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #4CAF50; color: white; }
-        .btn { display: inline-block; padding: 5px 10px; background: #4CAF50; color: white; text-decoration: none; border: none; cursor: pointer; }
-        .success { color: green; }
-    </style>
-</head>
-<body>
-    <h1>Panel de Administración</h1>
-    
-    @if(session('success'))
-        <p class="success">{{ session('success') }}</p>
-    @endif
-    
-    <h2>Usuarios</h2>
-    <table>
+@extends('layouts.app')
+
+@section('title', 'Panel de Administración')
+
+@section('content')
+<h1>Panel de Administración</h1>
+
+<h2>Usuarios</h2>
+<table style="width:100%; border-collapse: collapse;">
+    <thead>
         <tr>
             <th>ID</th>
             <th>Nombre</th>
@@ -28,6 +16,8 @@
             <th>Rol actual</th>
             <th>Cambiar rol</th>
         </tr>
+    </thead>
+    <tbody>
         @foreach($usuarios as $usuario)
         <tr>
             <td>{{ $usuario->idPersona }}</td>
@@ -40,25 +30,19 @@
                     @csrf
                     <select name="rol_id">
                         @foreach($roles as $rol)
-                            <option value="{{ $rol->idRol }}" {{ $usuario->roles->first()->idRol ?? '' == $rol->idRol ? 'selected' : '' }}>
+                            <option value="{{ $rol->idRol }}" {{ ($usuario->roles->first()->idRol ?? '') == $rol->idRol ? 'selected' : '' }}>
                                 {{ $rol->NombreRol }}
                             </option>
                         @endforeach
                     </select>
-                    <button type="submit" class="btn">Actualizar</button>
+                    <button type="submit" style="background:#4CAF50; color:white; border:none; padding:5px 10px;">Actualizar</button>
                 </form>
             </td>
         </tr>
         @endforeach
-    </table>
-    
-    <br>
-    <a href="/productos" class="btn">Ver tienda</a>
-    <a href="/admin/ventas" class="btn">Ver ventas</a>
-    <br><br>
-    <form method="POST" action="/logout">
-        @csrf
-        <button type="submit" class="btn" style="background:#f44336">Cerrar Sesión</button>
-    </form>
-</body>
-</html>
+    </tbody>
+</table>
+
+<br>
+<a href="/admin/ventas" style="display:inline-block; background:#4CAF50; color:white; padding:10px; text-decoration:none;">Ver ventas</a>
+@endsection

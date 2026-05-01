@@ -14,6 +14,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
         }
         .user-info {
             display: flex;
@@ -28,6 +29,17 @@
             font-size: 12px;
             color: #ccc;
         }
+        .nav-links a, .nav-links form {
+            display: inline-block;
+            margin-left: 15px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
         .logout-btn {
             background: #f44336;
             color: white;
@@ -35,14 +47,6 @@
             padding: 5px 10px;
             cursor: pointer;
             border-radius: 3px;
-        }
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-        .nav-links a:hover {
-            color: #4CAF50;
         }
         
         /* Contenido principal */
@@ -55,10 +59,11 @@
         }
         
         h1 { margin-bottom: 20px; }
+        .success { background: #4CAF50; color: white; padding: 10px; margin-bottom: 20px; border-radius: 5px; }
+        .error { background: #f44336; color: white; padding: 10px; margin-bottom: 20px; border-radius: 5px; }
     </style>
 </head>
 <body>
-    <!-- Barra superior -->
     <div class="top-bar">
         <div class="user-info">
             <span>👤</span>
@@ -76,39 +81,52 @@
             </div>
         </div>
         <div class="nav-links">
-            <a href="/productos">🏠 Inicio</a>
+            <a href="/">🏠 Inicio</a>
+            
             @auth
-                @if(Auth::user()->roles->first()->NombreRol == 'Vendedor')
-                    <a href="/vendedor/productos">📦 Cargar Producto</a>
+                @php
+                    $rol = Auth::user()->roles->first()->NombreRol ?? '';
+                @endphp
+                
+                @if($rol == 'Cliente')
+                    <a href="/carrito">🛒 Carrito</a>
+                    <a href="/mis-pedidos">📦 Mis pedidos</a>
+                    
+                @elseif($rol == 'Vendedor')
+                    <a href="/vendedor/mis-productos">📦 Mis productos</a>
+                    <a href="/vendedor/productos">➕ Cargar producto</a>
+                    
+                @elseif($rol == 'Proveedor')
+                    <a href="/proveedor/mis-productos">📊 Gestionar stock</a>
+                    <a href="/proveedor/productos">➕ Cargar producto</a>
+                    <a href="/productos">📦 Ver productos</a>
+                    
+                @elseif($rol == 'Administrador')
+                    <a href="/admin">⚙️ Panel Admin</a>
+                    <a href="/admin/ventas">📊 Ventas</a>
+                    <a href="/productos">📦 Productos</a>
                 @endif
-                @if(Auth::user()->roles->first()->NombreRol == 'Administrador')
-                    <a href="/admin">⚙️ Admin</a>
-                @endif
-                <a href="/carrito">🛒 Carrito</a>
+                
                 <form method="POST" action="/logout" style="display: inline;">
                     @csrf
-                    <button type="submit" class="logout-btn">🚪 Cerrar Sesión</button>
+                    <button type="submit" class="logout-btn">🔓 Cerrar sesión</button>
                 </form>
             @endauth
+            
             @guest
-                <a href="/login">🔐 Iniciar Sesión</a>
+                <a href="/login">🔐 Iniciar sesión</a>
                 <a href="/registro">📝 Registrarse</a>
             @endguest
         </div>
     </div>
     
-    <!-- Contenido -->
     <div class="container">
         @if(session('success'))
-            <div style="background: #4CAF50; color: white; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
-                {{ session('success') }}
-            </div>
+            <div class="success">{{ session('success') }}</div>
         @endif
         
         @if(session('error'))
-            <div style="background: #f44336; color: white; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
-                {{ session('error') }}
-            </div>
+            <div class="error">{{ session('error') }}</div>
         @endif
         
         @yield('content')

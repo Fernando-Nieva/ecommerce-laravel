@@ -1,72 +1,43 @@
-Set-Content -Path "resources\views\vendedor\producto.blade.php" -Value @'
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Cargar Producto - Vendedor</title>
-    <style>
-        body { font-family: Arial; margin: 20px; }
-        form { max-width: 400px; margin: auto; }
-        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; }
-        button { background: #4CAF50; color: white; padding: 10px; width: 100%; }
-        .error { color: red; }
-        .success { color: green; }
-    </style>
-</head>
-@auth
-<div style="background: #333; color: white; padding: 10px; margin-bottom: 20px; display: flex; justify-content: space-between;">
-    <div>
-        👤 <strong>{{ Auth::user()->Nombre }}</strong> ({{ Auth::user()->roles->first()->NombreRol ?? 'Sin rol' }})
-    </div>
-    <div>
-        <a href="/productos" style="color: white; margin-right: 15px;">🏠 Productos</a>
-        <form method="POST" action="/logout" style="display: inline;">
-            @csrf
-            <button type="submit" style="background: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer;">Cerrar Sesión</button>
-        </form>
-    </div>
-</div>
-@endauth
-<body>
-    <h1>Cargar Nuevo Producto</h1>
+@extends('layouts.app')
 
-    @if(session('success'))
-        <p class="success">{{ session('success') }}</p>
-    @endif
+@section('title', 'Cargar Producto')
 
-    <form method="POST" action="/vendedor/productos">
-        @csrf
+@section('content')
+<h1>Cargar Nuevo Producto</h1>
 
-        <label>Categoría:</label>
-        <select name="idCategoria" required>
+<form method="POST" action="/vendedor/productos" style="max-width:500px;">
+    @csrf
+
+    <div style="margin-bottom:15px;">
+        <label>Categoría:</label><br>
+        <select name="idCategoria" required style="width:100%; padding:8px;">
             <option value="">Seleccionar</option>
             @foreach($categorias as $categoria)
                 <option value="{{ $categoria->idCategoria }}">{{ $categoria->NombreCategoria }}</option>
             @endforeach
         </select>
+    </div>
 
-        <label>Nombre del Producto:</label>
-        <input type="text" name="NombreProducto" required>
+    <div style="margin-bottom:15px;">
+        <label>Nombre del Producto:</label><br>
+        <input type="text" name="NombreProducto" required style="width:100%; padding:8px;">
+    </div>
 
-        <label>Descripción (opcional):</label>
-        <textarea name="Descripcion" rows="3"></textarea>
+    <div style="margin-bottom:15px;">
+        <label>Descripción (opcional):</label><br>
+        <textarea name="Descripcion" rows="3" style="width:100%; padding:8px;"></textarea>
+    </div>
 
-        <label>Precio:</label>
-        <input type="number" name="Precio" step="0.01" required>
+    <div style="margin-bottom:15px;">
+        <label>Precio:</label><br>
+        <input type="number" name="Precio" step="0.01" required style="width:100%; padding:8px;">
+    </div>
 
-        <label>Stock:</label>
-        <input type="number" name="Stock" required>
+    <div style="margin-bottom:15px;">
+        <label>Stock:</label><br>
+        <input type="number" name="Stock" required style="width:100%; padding:8px;">
+    </div>
 
-        <button type="submit">Guardar Producto</button>
-    </form>
-
-    <br>
-    <a href="/productos">← Volver a productos</a>
-    <br><br>
-    <form method="POST" action="/logout">
-        @csrf
-        <button type="submit">Cerrar Sesión</button>
-    </form>
-</body>
-
-</html>
-'@ -Encoding UTF8
+    <button type="submit" style="background:#4CAF50; color:white; padding:10px 20px; border:none; cursor:pointer;">Guardar Producto</button>
+</form>
+@endsection

@@ -16,4 +16,7 @@ class ProductoController extends Controller
             return view('error', ['mensaje' => 'Base de datos no disponible']);
         }
     }
+
+
+    
 }

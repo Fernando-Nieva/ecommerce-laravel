@@ -1,64 +1,46 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Editar Producto - Vendedor</title>
-    <style>
-        body { font-family: Arial; margin: 20px; }
-        form { max-width: 500px; margin: auto; }
-        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0 15px 0; }
-        button { background: #4CAF50; color: white; padding: 10px; width: 100%; border: none; cursor: pointer; }
-        .error { color: red; }
-        .success { color: green; }
-    </style>
-</head>
-<body>
-<a href="/vendedor/mis-productos" style="color: white; margin-right: 15px;">📦 Mis productos</a>
-@auth
-<div style="background: #333; color: white; padding: 10px; margin-bottom: 20px; display: flex; justify-content: space-between;">
-    <div>👤 <strong>{{ Auth::user()->Nombre }}</strong> ({{ Auth::user()->roles->first()->NombreRol ?? 'Sin rol' }})</div>
-    <div>
-        <a href="/productos" style="color: white; margin-right: 15px;">🏠 Productos</a>
-        <a href="/vendedor/mis-productos" style="color: white; margin-right: 15px;">📦 Mis productos</a>
-        <form method="POST" action="/logout" style="display: inline;">
-            @csrf
-            <button type="submit" style="background: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer;">Cerrar Sesión</button>
-        </form>
-    </div>
-</div>
-@endauth
+@extends('layouts.app')
 
+@section('title', 'Editar Producto')
+
+@section('content')
 <h1>Editar Producto</h1>
 
-<form method="POST" action="/vendedor/productos/{{ $producto->idProducto }}">
+<form method="POST" action="/vendedor/productos/{{ $producto->idProducto }}" style="max-width:500px;">
     @csrf
     @method('PUT')
     
-    <label>Categoría:</label>
-    <select name="idCategoria" required>
-        @foreach($categorias as $categoria)
-            <option value="{{ $categoria->idCategoria }}" {{ $producto->idCategoria == $categoria->idCategoria ? 'selected' : '' }}>
-                {{ $categoria->NombreCategoria }}
-            </option>
-        @endforeach
-    </select>
+    <div style="margin-bottom:15px;">
+        <label>Categoría:</label><br>
+        <select name="idCategoria" required style="width:100%; padding:8px;">
+            @foreach($categorias as $categoria)
+                <option value="{{ $categoria->idCategoria }}" {{ $producto->idCategoria == $categoria->idCategoria ? 'selected' : '' }}>
+                    {{ $categoria->NombreCategoria }}
+                </option>
+            @endforeach
+        </select>
+    </div>
     
-    <label>Nombre del Producto:</label>
-    <input type="text" name="NombreProducto" value="{{ $producto->NombreProducto }}" required>
+    <div style="margin-bottom:15px;">
+        <label>Nombre del Producto:</label><br>
+        <input type="text" name="NombreProducto" value="{{ $producto->NombreProducto }}" required style="width:100%; padding:8px;">
+    </div>
     
-    <label>Descripción:</label>
-    <textarea name="Descripcion" rows="3">{{ $producto->Descripcion }}</textarea>
+    <div style="margin-bottom:15px;">
+        <label>Descripción:</label><br>
+        <textarea name="Descripcion" rows="3" style="width:100%; padding:8px;">{{ $producto->Descripcion }}</textarea>
+    </div>
     
-    <label>Precio:</label>
-    <input type="number" name="Precio" step="0.01" value="{{ $producto->Precio }}" required>
+    <div style="margin-bottom:15px;">
+        <label>Precio:</label><br>
+        <input type="number" name="Precio" step="0.01" value="{{ $producto->Precio }}" required style="width:100%; padding:8px;">
+    </div>
     
-    <label>Stock:</label>
-    <input type="number" name="Stock" value="{{ $producto->Stock }}" required>
+    <div style="margin-bottom:15px;">
+        <label>Stock:</label><br>
+        <input type="number" name="Stock" value="{{ $producto->Stock }}" required style="width:100%; padding:8px;">
+    </div>
     
-    <button type="submit">Actualizar Producto</button>
+    <button type="submit" style="background:#4CAF50; color:white; padding:10px 20px; border:none; cursor:pointer;">Actualizar Producto</button>
+    <a href="/vendedor/mis-productos" style="margin-left:10px;">← Volver</a>
 </form>
-
-<br>
-<a href="/vendedor/mis-productos">← Volver a mis productos</a>
-
-</body>
-</html>
+@endsection

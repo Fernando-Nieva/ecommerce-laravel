@@ -17,4 +17,9 @@ class Venta extends Model
         'persona_rol_idPersonaRol',
         'pedido_idPedido'
     ];
+    
+    public function pedido()
+    {
+        return $this->belongsTo(Pedido::class, 'pedido_idPedido', 'idPedido');
+    }
 }

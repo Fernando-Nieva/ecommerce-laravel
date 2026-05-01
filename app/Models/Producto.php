@@ -23,4 +23,9 @@ class Producto extends Model
     {
         return $this->hasMany(DetallePedido::class, 'idProducto', 'idProducto');
     }
+    
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'idCategoria', 'idCategoria');
+    }
 }

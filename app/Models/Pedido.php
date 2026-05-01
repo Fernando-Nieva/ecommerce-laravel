@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Persona;
 
 class Pedido extends Model
 {
@@ -18,9 +19,13 @@ class Pedido extends Model
         'TotalPedido'
     ];
     
-    // Relación con Venta (una venta pertenece a un pedido)
     public function venta()
     {
         return $this->hasOne(Venta::class, 'pedido_idPedido', 'idPedido');
+    }
+    
+    public function persona()
+    {
+        return $this->belongsTo(Persona::class, 'persona_idPersona', 'idPersona');
     }
 }
