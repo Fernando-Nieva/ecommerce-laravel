@@ -15,6 +15,20 @@
         input, select { width: 100%; padding: 8px; }
     </style>
 </head>
+@auth
+<div style="background: #333; color: white; padding: 10px; margin-bottom: 20px; display: flex; justify-content: space-between;">
+    <div>
+        👤 <strong>{{ Auth::user()->Nombre }}</strong> ({{ Auth::user()->roles->first()->NombreRol ?? 'Sin rol' }})
+    </div>
+    <div>
+        <a href="/productos" style="color: white; margin-right: 15px;">🏠 Productos</a>
+        <form method="POST" action="/logout" style="display: inline;">
+            @csrf
+            <button type="submit" style="background: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer;">Cerrar Sesión</button>
+        </form>
+    </div>
+</div>
+@endauth
 <body>
     <div class="container">
         <h1>Finalizar Compra</h1>
@@ -73,4 +87,3 @@
         </form>
     </div>
 </body>
-</html>

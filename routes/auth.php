@@ -63,3 +63,7 @@ Route::post('/carrito/agregar', [App\Http\Controllers\CarritoController::class, 
 Route::delete('/carrito/eliminar/{id}', [App\Http\Controllers\CarritoController::class, 'eliminar'])->name('carrito.eliminar');
 Route::get('/checkout', [App\Http\Controllers\CarritoController::class, 'checkout'])->name('checkout');
 Route::post('/checkout/procesar', [App\Http\Controllers\CarritoController::class, 'procesarCheckout'])->name('checkout.procesar');
+
+// Rutas de pedidos (cliente)
+Route::get('/mis-pedidos', [App\Http\Controllers\PedidoController::class, 'index']);
+Route::get('/mis-pedidos/{id}', [App\Http\Controllers\PedidoController::class, 'show']);

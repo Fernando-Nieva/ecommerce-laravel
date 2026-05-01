@@ -12,6 +12,20 @@
         .total { font-size: 20px; font-weight: bold; text-align: right; }
     </style>
 </head>
+@auth
+<div style="background: #333; color: white; padding: 10px; margin-bottom: 20px; display: flex; justify-content: space-between;">
+    <div>
+        👤 <strong>{{ Auth::user()->Nombre }}</strong> ({{ Auth::user()->roles->first()->NombreRol ?? 'Sin rol' }})
+    </div>
+    <div>
+        <a href="/productos" style="color: white; margin-right: 15px;">🏠 Productos</a>
+        <form method="POST" action="/logout" style="display: inline;">
+            @csrf
+            <button type="submit" style="background: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer;">Cerrar Sesión</button>
+        </form>
+    </div>
+</div>
+@endauth
 <body>
     <h1>Mi Carrito de Compras</h1>
     
@@ -63,4 +77,5 @@
         <button type="submit" class="btn" style="background:#f44336">Cerrar Sesión</button>
     </form>
 </body>
+
 </html>

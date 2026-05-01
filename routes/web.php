@@ -37,4 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin', [AdminController::class, 'index']);
     Route::post('/admin/usuario/{id}/rol', [AdminController::class, 'cambiarRol']);
     Route::get('/admin/ventas', [AdminController::class, 'ventas']);
+
+    // Rutas de pedidos (cliente)
+Route::get('/mis-pedidos', [App\Http\Controllers\PedidoController::class, 'index']);
+Route::get('/mis-pedidos/{id}', [App\Http\Controllers\PedidoController::class, 'show']);
 });

@@ -17,4 +17,10 @@ class Pedido extends Model
         'direccion_idDireccion',
         'TotalPedido'
     ];
+    
+    // Relación con Venta (una venta pertenece a un pedido)
+    public function venta()
+    {
+        return $this->hasOne(Venta::class, 'pedido_idPedido', 'idPedido');
+    }
 }
