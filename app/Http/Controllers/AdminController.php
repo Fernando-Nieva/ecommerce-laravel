@@ -53,7 +53,16 @@ class AdminController extends Controller
         
         return redirect('/admin')->with('success', 'Rol actualizado correctamente');
     }
+    public function usuarios()
+{
+    if (!$this->esAdmin()) {
+        abort(403, 'No autorizado');
+    }
     
+    $usuarios = User::with('roles')->get();
+    
+    return view('admin.usuarios', compact('usuarios'));
+}
     // Ver todas las ventas
     public function ventas()
     {
